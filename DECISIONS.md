@@ -1,0 +1,68 @@
+# Research and Engineering Decisions
+
+## 2026-12-01 — Primary Research Hypothesis
+
+### Research question
+
+Does divergence between historically abnormal aggressive order flow and contemporaneous price movements provide incremental predictive information for 5-second and 30-second BTCUSDT spot mid-price returns?
+
+### Hypothesis
+
+Exceptionally positive signed trade volume accompanied by declining prices may indicate absorption of aggressive buying pressure and predict further downward price movement.
+
+Conversely, exceptionally negative signed trade volume accompanied by rising prices may indicate absorption of aggressive selling pressure and predict further upward price movement.
+
+These observations are motivated by practical trading experience with delta divergence. However, the existence of trapped positions cannot be directly established from aggregated trade data.
+
+### Initial experimental design
+
+- Calculate signed trade volume independently for spot and perpetual markets.
+- Investigate trailing 5-second and 30-second observation windows.
+- Compare current delta against an initial historical reference of 1,000 previous one-second observations, excluding overlap with the current observation window.
+- Measure abnormal delta using historical mean and standard deviation.
+- Compare ordinary order flow, historically normalized order flow, and price-response divergence.
+- Use ridge regression as the initial modelling framework.
+- Control for recent price momentum to isolate the incremental contribution of divergence.
+- Construct all features exclusively from information available at prediction time.
+
+### Falsification criteria
+
+The hypothesis will not be considered supported if divergence features fail to produce consistent incremental out-of-sample improvements over models containing ordinary and historically normalized order flow and recent price movements.
+
+The expected directional relationship must also be examined across chronological validation folds.
+
+A negative result will be reported without changing the hypothesis retrospectively.
+
+### Scope decision
+
+A secondary idea involving untapped four-hour Traditional and Woodie pivot levels was considered.
+
+This idea is deferred because of the limited number of independent four-hour market periods available and its uncertain relevance to second-level prediction horizons. It will be discussed as a potential extension.
+
+## 2026-12-01 — Collector Architecture
+
+Python was selected for its asynchronous networking capabilities and research ecosystem.
+
+The initial collector uses four independent WebSocket connections, typed Parquet storage, UTC microsecond receive timestamps, periodic asynchronous writes, reconnect logic and per-stream message monitoring.
+
+All four required streams were successfully connected, and the first saved Parquet files were successfully read.
+
+Missing exchange timestamps are preserved as null values rather than replaced with estimated timestamps.
+
+## 2026-12-01 — Data Collection and Holdout Boundaries
+
+The predefined research period is 120 hours.
+
+All timestamps below are UTC.
+
+- Collection window start: 2026-12-01 17:15:00
+- Frozen holdout start: 2026-12-05 17:15:00
+- Collection window end: 2026-12-06 17:15:00
+
+The first 96 hours constitute the development period. The final 24 hours constitute the frozen holdout.
+
+Initial observations before the defined start are treated as collector commissioning data and excluded from the research dataset.
+
+Any subsequent observations outside the defined collection window will also be excluded.
+
+The holdout will remain inaccessible to research and model-selection procedures until the final evaluation. Collector health monitoring will remain operational.

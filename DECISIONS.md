@@ -66,3 +66,18 @@ Initial observations before the defined start are treated as collector commissio
 Any subsequent observations outside the defined collection window will also be excluded.
 
 The holdout will remain inaccessible to research and model-selection procedures until the final evaluation. Collector health monitoring will remain operational.
+
+## 2026-12-02 — Collector Validation and Testing
+
+An initial integrity audit covered 491,856 records across 76 Parquet files.
+
+No repeated IDs, backward IDs, backward receive timestamps, crossed books or locked books were observed in the audited sample.
+
+Five automated tests passed, covering simulated reconnection, message parsing, missing exchange timestamps, invalid maker flags and Parquet partitioning across UTC midnight.
+
+After approximately six hours of live collection, more than 17 million market records had been stored without logged disconnections or parsing errors.
+
+The existing collector will remain running without interruption. Further collector development will be driven by observed failures and data-quality findings rather than speculative complexity.
+
+The initial audit and simulated reconnection test do not establish reliability under all production conditions.
+

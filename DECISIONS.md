@@ -81,3 +81,21 @@ The existing collector will remain running without interruption. Further collect
 
 The initial audit and simulated reconnection test do not establish reliability under all production conditions.
 
+
+## 2026-12-02 — Collector Downtime and Recovery
+
+Two interruptions were identified during live data collection.
+
+The first was caused by laptop lid closure and resulted in approximately 45 seconds of missing observations.
+
+The second was caused by low battery hibernation and resulted in approximately 5 hours and 29 minutes of missing observations across all four streams.
+
+These causes were confirmed using macOS power management logs.
+
+The collector automatically recovered from both incidents. Following hibernation, all four streams resumed receiving messages approximately 21 seconds after system wake, despite initial DNS resolution failures.
+
+The laptop will remain connected to AC power with its lid open for the remainder of the collection period.
+
+The predefined collection and holdout boundaries remain unchanged. Missing observations will not be reconstructed through interpolation or treated as zero trading activity.
+
+The research pipeline will explicitly identify and exclude samples affected by data gaps, including incomplete feature windows and prediction horizons crossing missing intervals.

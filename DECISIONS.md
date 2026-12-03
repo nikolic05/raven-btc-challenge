@@ -37,6 +37,7 @@ A negative result will be reported without changing the hypothesis retrospective
 
 A secondary idea involving untapped four-hour Traditional and Woodie pivot levels was considered.
 
+
 This idea is deferred because of the limited number of independent four-hour market periods available and its uncertain relevance to second-level prediction horizons. It will be discussed as a potential extension.
 
 ## 2026-12-01 — Collector Architecture
@@ -144,3 +145,17 @@ These are preliminary development results, not final holdout results. Overlappin
 The baseline is retained unchanged for subsequent ablation experiments.
 
 All 36 automated tests passed.
+
+## 2026-12-03 — Initial Delta Divergence Ablation
+
+The original baseline results were successfully reproduced. All models were compared using identical chronological folds, observations, regularization parameters and evaluation metrics.
+
+At the 5-second horizon, historical delta normalization and divergence features slightly reduced pooled out-of-sample R².
+
+At the 30-second horizon, divergence improved R² relative to the historical delta model by 0.00040136 and increased the information coefficient. However, the complete model remained inferior to the original baseline in terms of R² and RMSE.
+
+The primary hypothesis is therefore not supported by the initial development experiment.
+
+Because divergence events are relatively rare, a subsequent exploratory analysis will examine predictive performance conditional on signal activation, including temporally separated observations to reduce overlapping-window effects.
+
+No feature thresholds or model parameters have been changed. The frozen holdout remains untouched.

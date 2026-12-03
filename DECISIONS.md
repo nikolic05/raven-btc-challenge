@@ -159,3 +159,22 @@ The primary hypothesis is therefore not supported by the initial development exp
 Because divergence events are relatively rare, a subsequent exploratory analysis will examine predictive performance conditional on signal activation, including temporally separated observations to reduce overlapping-window effects.
 
 No feature thresholds or model parameters have been changed. The frozen holdout remains untouched.
+
+
+## 2026-12-03 — Conditional Divergence Signal Analysis
+
+An exploratory conditional analysis was conducted to investigate whether the divergence signal contains predictive information specifically during active events.
+
+The perpetual 30-second divergence signal achieved a mean signed forward return of 1.502 bps and a hit rate of 63.45% when predicting 30-second returns across 290 active observations.
+
+After temporal thinning, the sample decreased to 32 observations, the hit rate fell to 46.88%, and the incremental R² contribution became negative.
+
+The effect was unstable across chronological folds.
+
+Perpetual 5-second divergence also exhibited negative mean signed 5-second forward returns across all three thinned validation folds.
+
+These findings illustrate the importance of overlapping observations and the limitations of evaluating rare signals on small samples.
+
+The original hypothesis remains unsupported. No signal inversion, threshold adjustment or selective model modification will be performed on the basis of these exploratory results.
+
+A subsequent development-only forward evaluation will examine whether the findings persist on newly collected data.

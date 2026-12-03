@@ -1,5 +1,6 @@
 
 import numpy as np
+from research.clock import repair_receive_times
 
 from research.data_access import (
     START_US,
@@ -66,7 +67,10 @@ def build_trade_grid(venue, end_us):
                     f"Missing trade field: {column}"
                 )
 
-        ts = table["ts_local"].to_numpy()
+        ts = repair_receive_times(
+            table["ts_local"].to_numpy(),
+            previous_ts,
+        )
         ids = table["agg_id"].to_numpy()
         qty = table["qty"].to_numpy()
         maker = table["is_buyer_maker"].to_numpy()

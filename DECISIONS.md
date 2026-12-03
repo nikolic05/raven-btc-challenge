@@ -99,3 +99,20 @@ The laptop will remain connected to AC power with its lid open for the remainder
 The predefined collection and holdout boundaries remain unchanged. Missing observations will not be reconstructed through interpolation or treated as zero trading activity.
 
 The research pipeline will explicitly identify and exclude samples affected by data gaps, including incomplete feature windows and prediction horizons crossing missing intervals.
+
+
+## 2026-12-03 — Receive Timestamp Anomalies and Dataset Integration
+
+During development dataset construction, three backward receive timestamp movements were detected in the BBO streams: 24.120 ms and 14.595 ms on spot, and 0.137 ms on perpetual.
+
+The associated update IDs remained increasing. A local wall-clock adjustment is a possible explanation, although the exact cause was not established.
+
+Rather than sorting observations and potentially changing their arrival order, a monotonic timestamp correction was implemented. Timestamps are never moved earlier, affected grid observations are conservatively masked, and corrections exceeding 50 ms are rejected.
+
+Original raw data remains unchanged.
+
+The integrated feature pipeline successfully produced 107,100 one-second observations, with 83,984 common valid samples for the 5-second horizon and 83,859 for the 30-second horizon.
+
+All 30 automated tests passed.
+
+The comparison uses three nested feature sets: 25 baseline features, 29 features including historical delta normalization, and 33 features including delta divergence.

@@ -1,4 +1,4 @@
-# AI Usage
+\# AI Usage
 
 ## 2026-12-01
 
@@ -9,3 +9,14 @@ The initial collector was executed locally, and all four WebSocket connections a
 The primary research idea concerning historical order flow delta divergence originated from my own trading experience. AI assistance was used to translate this intuition into a testable research hypothesis and discuss potential methodological limitations.
 
 This document will be updated throughout development to record further assistance, independent decisions, and actual mistakes identified and corrected during the project.
+
+
+## 2026-12-03 — Identified AI-Assisted Implementation Limitation
+
+The initial AI-assisted temporal processing implementation assumed that local wall-clock receive timestamps would always be non-decreasing.
+
+When I executed the integrated pipeline on a larger development dataset, this assumption caused a runtime failure.
+
+We investigated the raw timestamps and identified three backward movements. Instead of blindly sorting the data, we implemented a conservative correction preserving arrival order, masking affected observations, and rejecting larger regressions.
+
+The corrected implementation was verified through additional synthetic tests and successful execution on the real development dataset.

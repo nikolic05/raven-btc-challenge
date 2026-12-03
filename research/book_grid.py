@@ -1,5 +1,6 @@
 
 import numpy as np
+from research.clock import repair_receive_times
 
 from research.data_access import (
     START_US,
@@ -56,7 +57,10 @@ def build_book_grid(venue, end_us):
         end_us=end_us,
     ):
 
-        ts = table["ts_local"].to_numpy()
+        ts = repair_receive_times(
+            table["ts_local"].to_numpy(),
+            previous_ts,
+        )
 
         if np.any(np.diff(ts) < 0):
             raise ValueError(

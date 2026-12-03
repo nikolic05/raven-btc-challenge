@@ -1,5 +1,6 @@
 
 import numpy as np
+from research.clock import repair_receive_times
 
 from research.data_access import (
     START_US,
@@ -31,6 +32,15 @@ def detect_gaps(
         if len(timestamps) == 0:
             continue
 
+        raw = np.asarray(timestamps, dtype=np.int64)
+        timestamps = repair_receive_times(raw, previous)
+
+        for i in np.flatnonzero(timestamps > raw):
+            gaps.append((
+                int(raw[i]),
+                int(timestamps[i]),
+            ))
+
         combined = np.r_[previous, timestamps]
 
         differences = np.diff(combined)
@@ -60,7 +70,7 @@ def detect_gaps(
 
         gaps.append((previous, end_us))
 
-    return gaps
+    return sorted(gaps)
 
 
 def find_stream_gaps(venue, stream, end_us):

@@ -116,3 +116,31 @@ The integrated feature pipeline successfully produced 107,100 one-second observa
 All 30 automated tests passed.
 
 The comparison uses three nested feature sets: 25 baseline features, 29 features including historical delta normalization, and 33 features including delta divergence.
+
+
+## 2026-12-03 — Initial Baseline and Evaluation Protocol
+
+The initial baseline is a ridge regression with 25 market microstructure features and alpha = 1.0.
+
+Three expanding-window validation folds were constructed chronologically on the original one-second grid. Training labels crossing validation boundaries and validation labels crossing fold boundaries were purged.
+
+Feature standardization was fitted exclusively on each training subset.
+
+All models are evaluated on common valid observations to ensure comparable results.
+
+Directional accuracy thresholds were predefined as 0.5, 1 and 2 bps for the 5-second horizon, and 1, 2 and 4 bps for the 30-second horizon.
+
+### Initial development results
+
+Development interval: 2026-12-01 17:15 UTC to 2026-12-02 23:00 UTC.
+
+- 5-second horizon: R² against zero = 0.050691, IC = 0.229906, RMSE = 1.731638 bps, conditional directional accuracy = 67.41%.
+- 30-second horizon: R² against zero = 0.000017, IC = 0.084742, RMSE = 4.592268 bps, conditional directional accuracy = 56.74%.
+
+The 5-second baseline achieved positive R² in all three validation folds. The 30-second baseline exhibited weaker and less stable predictive performance.
+
+These are preliminary development results, not final holdout results. Overlapping labels, retrospective data-quality filtering and the limited observation period remain important limitations.
+
+The baseline is retained unchanged for subsequent ablation experiments.
+
+All 36 automated tests passed.

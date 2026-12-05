@@ -231,3 +231,23 @@ Raw market data, feature definitions, model parameters, research hypotheses and 
 This is a data-integrity correction based exclusively on development observations, not an adjustment based on predictive performance.
 
 The updated threshold will remain fixed for the final holdout evaluation.
+
+
+## 2026-12-05 — Final Model Freeze
+
+All six ridge models were successfully trained on the complete development interval, covering the first 80% of the predefined research period.
+
+Training observations:
+
+- 5-second horizon: 285,462 common valid observations.
+- 30-second horizon: 285,012 common valid observations.
+
+The feature sets, regularization parameter, historical reference length, divergence threshold and evaluation protocol remain unchanged.
+
+M1 is retained as the primary learned model. M0, M2 and M3 remain fixed benchmark and research comparisons.
+
+All learned coefficients, intercepts and training-only standardization parameters have been serialized to `results/frozen_models.json`.
+
+The frozen model configuration was successfully validated.
+
+The final holdout evaluation has not been executed. No further model fitting, feature optimization or hyperparameter adjustments are planned.

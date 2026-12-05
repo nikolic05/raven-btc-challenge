@@ -1,0 +1,68 @@
+
+============================================================
+binance_spot | bookTicker
+============================================================
+files: 9,963
+records: 124,186,919
+repeated_adjacent_ids: 0
+backward_ids: 0
+backward_timestamps: 10
+max_gap_seconds: 19,736.9059
+suspected_gaps: 11
+suspected_gap_seconds: 46,628.4299
+crossed_books: 0
+locked_books: 0
+invalid_prices: 0
+missing_exchange_timestamps: 124,186,919
+messages_per_second: 359.3371
+
+============================================================
+binance_spot | aggTrade
+============================================================
+files: 9,960
+records: 12,862,472
+repeated_adjacent_ids: 0
+backward_ids: 0
+backward_timestamps: 0
+max_gap_seconds: 19,739.7025
+suspected_gaps: 10
+suspected_gap_seconds: 46,657.8469
+crossed_books: 0
+locked_books: 0
+invalid_prices: 0
+missing_exchange_timestamps: 0
+messages_per_second: 37.2178
+
+============================================================
+binance_um | bookTicker
+============================================================
+files: 9,962
+records: 333,526,804
+repeated_adjacent_ids: 0
+backward_ids: 0
+backward_timestamps: 14
+max_gap_seconds: 19,736.6356
+suspected_gaps: 13
+suspected_gap_seconds: 46,622.9525
+crossed_books: 0
+locked_books: 0
+invalid_prices: 0
+missing_exchange_timestamps: 0
+messages_per_second: 965.0660
+
+============================================================
+binance_um | aggTrade
+============================================================
+files: 9,961
+records: 32,162,885
+repeated_adjacent_ids: 0
+backward_ids: 0
+backward_timestamps: 4
+max_gap_seconds: 19,737.7180
+suspected_gaps: 11
+suspected_gap_seconds: 46,621.4235
+crossed_books: 0
+locked_books: 0
+invalid_prices: 0
+missing_exchange_timestamps: 0
+messages_per_second: 93.0639

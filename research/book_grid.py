@@ -20,18 +20,25 @@ BOOK_COLUMNS = [
 ]
 
 
-def build_book_grid(venue, end_us):
+from research.data_access import END_US
 
-    if not START_US < end_us <= HOLDOUT_US:
+def build_book_grid(venue, end_us, *, start_us=START_US, reader=None):
+    if reader is None:
+        if start_us != START_US or end_us > HOLDOUT_US:
+            raise ValueError("Outside development boundaries")
+        reader = iter_development_tables
+
+
+    if not START_US <= start_us < end_us <= END_US:
         raise ValueError("Invalid development interval")
 
-    if end_us % SECOND_US != 0:
+    if start_us % SECOND_US or end_us % SECOND_US:
         raise ValueError("End must align with second grid")
 
     # 1. Create the one-second time grid
 
     grid = np.arange(
-        START_US,
+        start_us,
         end_us,
         SECOND_US,
         dtype=np.int64,
@@ -50,7 +57,7 @@ def build_book_grid(venue, end_us):
 
     # 2. Process raw BBO data in batches
 
-    for table in iter_development_tables(
+    for table in reader(
         venue,
         "bookTicker",
         columns=["ts_local"] + BOOK_COLUMNS,
@@ -78,7 +85,7 @@ def build_book_grid(venue, end_us):
         # 3. Assign events to the first eligible grid point
 
         bins = (
-            ts - START_US + SECOND_US - 1
+            ts - start_us + SECOND_US - 1
         ) // SECOND_US
 
         # Select the final event assigned to each second

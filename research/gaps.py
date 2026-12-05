@@ -73,9 +73,19 @@ def detect_gaps(
     return sorted(gaps)
 
 
-def find_stream_gaps(venue, stream, end_us):
+from research.data_access import HOLDOUT_US, END_US
 
-    tables = iter_development_tables(
+def find_stream_gaps(venue, stream, end_us, *, start_us=START_US, reader=None):
+    if reader is None:
+        if start_us != START_US or end_us > HOLDOUT_US:
+            raise ValueError("Outside development boundaries")
+        reader = iter_development_tables
+
+    if not START_US <= start_us < end_us <= END_US:
+        raise ValueError("Invalid collection interval")
+
+
+    tables = reader(
         venue,
         stream,
         columns=["ts_local"],
@@ -89,7 +99,7 @@ def find_stream_gaps(venue, stream, end_us):
 
     return detect_gaps(
         timestamps,
-        START_US,
+        start_us,
         end_us,
         GAP_THRESHOLDS[stream] * SECOND_US,
     )

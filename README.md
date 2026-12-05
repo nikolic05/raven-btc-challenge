@@ -1,7 +1,7 @@
 # BTCUSDT Short-Horizon Return Prediction
 
-**Author:** [FULL NAME]  
-**Email:** [EMAIL ADDRESS]
+**Author:** [Jovan Nikolic]  
+**Email:** [runsposrb@gmail.com]
 
 ## Raven Research Challenge — December 2026
 

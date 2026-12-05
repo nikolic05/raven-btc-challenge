@@ -178,3 +178,31 @@ These findings illustrate the importance of overlapping observations and the lim
 The original hypothesis remains unsupported. No signal inversion, threshold adjustment or selective model modification will be performed on the basis of these exploratory results.
 
 A subsequent development-only forward evaluation will examine whether the findings persist on newly collected data.
+
+## 2026-12-03 — Forward Development Evaluation
+
+Models were trained on the original development interval ending on December 2 at 23:00 UTC and evaluated on a subsequent, non-overlapping 20-hour development interval.
+
+All model parameters, feature definitions and evaluation thresholds remained unchanged.
+
+The original ridge baseline achieved an R² against zero of 0.000448 at the 5-second horizon and -0.002915 at the 30-second horizon.
+
+The root mean squared magnitude of realised returns increased approximately 3.48 times at 5 seconds and 3.27 times at 30 seconds compared with the initial validation period. This suggests a substantial change in market conditions, although it does not establish the cause of performance degradation.
+
+Neither historical delta normalization nor divergence features consistently improved predictive performance relative to the original baseline.
+
+Exploratory conditional analysis showed positive mean signed 30-second returns following perpetual divergence events in both development periods. However, the observations remain insufficient to establish robust incremental predictive value.
+
+M1 is retained as the primary learned model. M0, M2 and M3 will be retained as fixed benchmarks and research comparisons.
+
+No additional feature optimization or signal inversion is planned.
+
+## 2026-12-03 — Second Extended Collection Interruption
+
+A second low-battery hibernation caused approximately 3 hours and 41 minutes of missing market observations.
+
+All four streams automatically resumed receiving data at approximately 07:59:03 UTC.
+
+The original collection and frozen holdout boundaries remain unchanged.
+
+Continuous collection duration and subsequent reconnect gaps will be assessed separately from total accumulated data volume.

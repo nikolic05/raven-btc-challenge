@@ -206,3 +206,28 @@ All four streams automatically resumed receiving data at approximately 07:59:03 
 The original collection and frozen holdout boundaries remain unchanged.
 
 Continuous collection duration and subsequent reconnect gaps will be assessed separately from total accumulated data volume.
+
+## 2026-12-05 — Final Development Clock Integrity Check
+
+The first attempt to freeze the final models was interrupted by a receive timestamp regression of 50,469 microseconds, exceeding the previously established 50 ms safety threshold.
+
+A complete development-only timestamp scan was conducted across 502,739,080 market records.
+
+Results:
+
+- Spot bookTicker: 62 corrected records, maximum correction 42,281 microseconds.
+- Spot aggTrade: no corrections required.
+- Perpetual bookTicker: 748 corrected records, maximum correction 50,469 microseconds.
+- Perpetual aggTrade: 95 corrected records, maximum correction 43,181 microseconds.
+
+A total of 905 records required monotonic timestamp correction, representing approximately 0.000180% of development observations.
+
+Only one record exceeded the original 50 ms threshold. No record exceeded 100 ms.
+
+The maximum permitted correction was increased to 100 ms, representing one tenth of the one-second observation interval. Conservative masking of affected intervals remains unchanged.
+
+Raw market data, feature definitions, model parameters, research hypotheses and temporal boundaries remain unchanged.
+
+This is a data-integrity correction based exclusively on development observations, not an adjustment based on predictive performance.
+
+The updated threshold will remain fixed for the final holdout evaluation.

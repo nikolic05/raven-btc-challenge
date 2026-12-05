@@ -20,3 +20,15 @@ When I executed the integrated pipeline on a larger development dataset, this as
 We investigated the raw timestamps and identified three backward movements. Instead of blindly sorting the data, we implemented a conservative correction preserving arrival order, masking affected observations, and rejecting larger regressions.
 
 The corrected implementation was verified through additional synthetic tests and successful execution on the real development dataset.
+
+## 2026-12-05 — Timestamp Correction Threshold Limitation
+
+The initial AI-assisted timestamp correction implementation used a conservative but insufficiently empirically validated 50 ms correction threshold.
+
+During final development dataset construction, the pipeline correctly rejected a timestamp regression of 50.469 ms.
+
+The issue was investigated by scanning timestamps across all four development streams before modifying the implementation.
+
+The correction threshold was revised to 100 ms, and automated boundary tests were updated accordingly.
+
+No holdout observations or predictive performance metrics were used to justify this change.

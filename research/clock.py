@@ -1,7 +1,7 @@
 import numpy as np
 
 
-MAX_CLOCK_CORRECTION_US = 50_000
+MAX_CLOCK_CORRECTION_US = 100_000
 
 
 def repair_receive_times(

@@ -48,9 +48,29 @@ class TestClockCorrection(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             repair_receive_times(
-                [200_000, 100_000]
+                [200_001, 100_000]
             )
 
+
+
+    def test_bounded_clock_regressions(self):
+
+        for correction in (50_469, 100_000):
+
+            with self.subTest(correction=correction):
+
+                raw = np.array([
+                    200_000,
+                    200_000 - correction,
+                    210_000,
+                ])
+
+                corrected = repair_receive_times(raw)
+
+                np.testing.assert_array_equal(
+                    corrected,
+                    [200_000, 200_000, 210_000],
+                )
 
     def test_clock_regression_masks_seconds(self):
 

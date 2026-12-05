@@ -431,3 +431,48 @@ Research decisions, implementation trade-offs and rejected hypotheses are docume
 AI-assisted implementation, research support and identified limitations are documented in `AI_USAGE.md`.
 
 The Git history records the progressive development of the collector, research pipeline, tests, modeling experiments and frozen evaluation protocol.
+
+## 18. Included Sample Dataset
+
+The repository includes approximately 824 KiB of original market observations under `data/sample/`.
+
+| Stream | Records |
+|---|---:|
+| Spot bookTicker | 12,426 |
+| Spot aggTrade | 690 |
+| Perpetual bookTicker | 42,609 |
+| Perpetual aggTrade | 992 |
+| Total | 56,717 |
+
+The sample preserves the original Parquet schema and partition structure.
+
+To verify data loading and one-second grid construction without the complete historical dataset:
+
+```bash
+python -m research.sample_check
+```
+
+All four streams successfully passed the sample verification, with 59 valid one-second observations per stream.
+
+The sample is intended for format and pipeline verification, not complete model training, because it is shorter than the historical feature warm-up period.
+
+## 19. Development Capture Continuity
+
+An independent operational log analysis identified the following:
+
+| Metric | Result |
+|---|---:|
+| Development interval | 96 hours |
+| Combined logged gap intervals | 32 |
+| Combined logged gap duration | 12.984827 hours |
+| Time outside logged gaps | 83.015173 hours |
+| Estimated coverage outside logged gaps | 86.47% |
+| Longest interval without a logged gap | 18.251292 hours |
+
+Overlapping interruption intervals across multiple streams were merged to avoid double-counting downtime.
+
+The continuous 72-hour capture requirement was not demonstrated.
+
+This diagnostic describes logged reconnect intervals and may not represent unlogged interruptions.
+
+The detailed report is available in `results/development_capture_report.txt`.

@@ -251,3 +251,35 @@ All learned coefficients, intercepts and training-only standardization parameter
 The frozen model configuration was successfully validated.
 
 The final holdout evaluation has not been executed. No further model fitting, feature optimization or hyperparameter adjustments are planned.
+
+
+## 2026-12-07 — Final Frozen Holdout Evaluation
+
+The final frozen holdout evaluation was executed once
+on December 7, 2026, without further model fitting or
+parameter optimization.
+
+The primary learned model, M1, achieved positive
+out-of-sample R-squared of 0.008581 at the 5-second
+horizon, improving upon the zero-return benchmark.
+
+At the 30-second horizon, none of the learned models
+outperformed the zero benchmark in squared error.
+
+Historical delta divergence did not consistently
+improve aggregate predictive performance. The original
+hypothesis is therefore not supported by the primary
+evaluation metric.
+
+M3 achieved the highest information coefficient and
+conditional directional accuracy at 30 seconds among
+the learned models, but this did not translate into
+improved R-squared.
+
+These results do not establish trading profitability.
+
+No further model modifications were performed.
+
+## 2026-12-07 — Final Collection Assessment
+
+The 72-hour uninterrupted capture requirement was not achieved. All original research boundaries were retained. A manual collector restart on December 6 is disclosed separately because its full downtime is not represented by the reconnect diagnostics.

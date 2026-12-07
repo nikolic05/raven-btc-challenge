@@ -394,7 +394,40 @@ The evaluator must not be repeatedly executed for model selection or parameter o
 
 ### Final holdout results
 
-Pending the completion of the predefined collection interval.
+| Horizon | Model | Samples | R² against zero | IC | RMSE (bps) | Directional accuracy |
+|---|---|---:|---:|---:|---:|---:|
+| 5s | M0 | 84,915 | 0.000000 | N/A | 5.034414 | 0.00% |
+| 5s | M1 | 84,915 | 0.008581 | 0.096655 | 5.012766 | 56.18% |
+| 5s | M2 | 84,915 | 0.008293 | 0.095404 | 5.013494 | 56.17% |
+| 5s | M3 | 84,915 | 0.008276 | 0.095515 | 5.013538 | 56.15% |
+| 30s | M0 | 84,815 | 0.000000 | N/A | 12.043980 | 0.00% |
+| 30s | M1 | 84,815 | -0.002767 | 0.029084 | 12.060633 | 52.27% |
+| 30s | M2 | 84,815 | -0.002620 | 0.034114 | 12.059745 | 52.55% |
+| 30s | M3 | 84,815 | -0.002873 | 0.034308 | 12.061272 | 52.59% |
+
+The final frozen holdout evaluation was executed once
+on December 7, 2026, without further model fitting or
+parameter optimization.
+
+The primary learned model, M1, achieved positive
+out-of-sample R-squared of 0.008581 at the 5-second
+horizon, improving upon the zero-return benchmark.
+
+At the 30-second horizon, none of the learned models
+outperformed the zero benchmark in squared error.
+
+Historical delta divergence did not consistently
+improve aggregate predictive performance. The original
+hypothesis is therefore not supported by the primary
+evaluation metric.
+
+M3 achieved the highest information coefficient and
+conditional directional accuracy at 30 seconds among
+the learned models, but this did not translate into
+improved R-squared.
+
+These results do not establish trading profitability.
+
 
 ## 15. Limitations
 
@@ -476,3 +509,53 @@ The continuous 72-hour capture requirement was not demonstrated.
 This diagnostic describes logged reconnect intervals and may not represent unlogged interruptions.
 
 The detailed report is available in `results/development_capture_report.txt`.
+
+
+## 20. Final Capture Continuity
+
+The predefined research interval spans 120 hours.
+
+| Metric | Result |
+|---|---:|
+| Logged combined gap intervals | 35 |
+| Logged combined gap duration | 12.990776 hours |
+| Time outside logged gaps | 107.009224 hours |
+| Estimated coverage outside logged gaps | 89.17% |
+| Longest interval without logged gaps | 19.876857 hours |
+| Eligible 5-second holdout observations | 84,915 |
+| Eligible 30-second holdout observations | 84,815 |
+
+A manual collector interruption occurred on December 6.
+All four streams resumed receiving observations at
+approximately 15:08:52 UTC.
+
+The restart produced unpaired FIRST_MESSAGE events.
+Its full downtime is not captured by the reconnect
+interval calculation.
+
+Consequently, time outside logged gaps must not be
+interpreted as exact uptime.
+
+The 72-hour uninterrupted collection requirement
+was not achieved.
+
+The complete operational reconnect report is available
+in `results/final_capture_report.txt`.
+
+The raw-message integrity audit covers the development
+interval. Final holdout eligibility and operational
+reconnect diagnostics are reported separately.
+
+
+### Final evaluation artifacts
+
+- `results/holdout_metrics.csv`
+- `results/holdout_predictions.parquet`
+- `results/holdout_attempt.json`
+- `results/final_capture_report.txt`
+
+The historical final evaluation was performed using
+`python -m research.holdout`.
+
+The recorded attempt marker is intentionally retained
+to prevent accidental repeated evaluation.
